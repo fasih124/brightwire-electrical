@@ -51,7 +51,7 @@ export default function Reviews() {
             East Sussex trust BrightWire for their electrical work.
           </p>
 
-          {/* Aggregate rating */}
+          {/* Aggregate rating — flattened, removed inner wrapper */}
           <div className="inline-flex items-center gap-3 mt-5 bg-surface border border-border px-5 py-3 rounded-full">
             <StarRow count={5} />
             <span className="font-extrabold text-text-primary">4.9</span>
@@ -68,27 +68,27 @@ export default function Reviews() {
               key={name}
               className="relative bg-surface border border-border rounded-xl p-6 flex flex-col gap-4 hover:border-brand-yellow/40 hover:shadow-md transition-all"
             >
-              {/* Quote icon */}
+              {/* Quote icon — absolutely positioned, no wrapper needed */}
               <Quote
                 size={28}
                 className="text-brand-yellow/30 absolute top-5 right-5"
                 fill="#fbbf24"
               />
 
-              {/* Stars */}
               <StarRow count={stars} />
 
-              {/* Review text */}
               <p className="text-[#374151] text-sm leading-relaxed flex-1">
                 &ldquo;{text}&rdquo;
               </p>
 
-              {/* Footer */}
+              {/* Footer — name and location merged into one element */}
               <div className="flex items-center justify-between pt-3 border-t border-border">
-                <div>
-                  <p className="font-bold text-text-primary text-sm">{name}</p>
-                  <p className="text-text-secondary text-xs">{location}</p>
-                </div>
+                <p className="font-bold text-text-primary text-sm">
+                  {name}
+                  <span className="block text-text-secondary text-xs font-normal">
+                    {location}
+                  </span>
+                </p>
                 <span className="text-xs font-semibold bg-brand-yellow/10 text-[#92400e] px-2.5 py-1 rounded-full border border-brand-yellow/20">
                   {service}
                 </span>
@@ -97,20 +97,18 @@ export default function Reviews() {
           ))}
         </div>
 
-        {/* Google CTA */}
-        <div className="mt-10 text-center">
-          <p className="text-text-secondary text-sm">
-            Read all our reviews on{" "}
-            <a
-              href="https://google.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-text-primary font-semibold underline hover:text-brand-yellow transition-colors"
-            >
-              Google Business
-            </a>
-          </p>
-        </div>
+        {/* Google CTA — removed redundant wrapper p tag */}
+        <p className="mt-10 text-center text-text-secondary text-sm">
+          Read all our reviews on{" "}
+          <a
+            href="https://google.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-text-primary font-semibold underline hover:text-brand-yellow transition-colors"
+          >
+            Google Business
+          </a>
+        </p>
       </div>
     </section>
   );

@@ -83,6 +83,7 @@ export default function Hero() {
                 alt="BrightWire electrician installing a consumer unit in a Brighton home"
                 width={800}
                 height={900}
+                fetchPriority="high"
                 priority
                 className="w-full h-130 object-cover"
               />
